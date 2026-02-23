@@ -1,0 +1,16 @@
+# render.yaml — Render.com deployment config
+# Commit this file and connect your repo at render.com
+
+services:
+  - type: web
+    name: sitewatch
+    runtime: docker          # uses our Dockerfile
+    plan: starter            # $7/month — cheapest that supports Puppeteer
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PUPPETEER_SKIP_CHROMIUM_DOWNLOAD
+        value: "true"
+      - key: PUPPETEER_EXECUTABLE_PATH
+        value: /usr/bin/chromium

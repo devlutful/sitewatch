@@ -1,0 +1,26 @@
+# fly.toml — Fly.io deployment config
+# Run: fly launch (first time) or fly deploy (updates)
+
+app = "sitewatch"           # change to your unique app name
+primary_region = "bom"      # Mumbai — closest to India; change if needed
+                            # Other options: sin (Singapore), nrt (Tokyo), lhr (London)
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true"
+  PUPPETEER_EXECUTABLE_PATH = "/usr/bin/chromium"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  memory = "512mb"          # Puppeteer needs at least 512MB
+  cpu_kind = "shared"
+  cpus = 1

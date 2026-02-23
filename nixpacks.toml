@@ -1,0 +1,20 @@
+# Railway nixpacks config — installs Chromium for Puppeteer
+# Place this in your project root, Railway picks it up automatically
+
+[phases.setup]
+nixPkgs = [
+  "chromium",
+  "nss",
+  "freetype",
+  "harfbuzz",
+  "ca-certificates",
+  "ttf-dejavu",
+]
+
+[variables]
+PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true"
+PUPPETEER_EXECUTABLE_PATH = "/nix/store/.*/bin/chromium"
+NODE_ENV = "production"
+
+[start]
+cmd = "node server.js"
